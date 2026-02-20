@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPEEDHOME — Sewa Apartemen Jakarta Tanpa Deposit</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e63329;
+    --dark: #0f0f0f;
+    --off-white: #f5f2ee;
+    --warm-gray: #9a9589;
+    --card-bg: #ffffff;
+    --border: #e8e4df;
+    --green: #1a8a5a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 68px;
+    background: rgba(245,242,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.5px;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-cta {
+    display: flex; gap: 12px; align-items: center;
+  }
+  .btn-ghost {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 9px 20px;
+    border: 1.5px solid var(--dark);
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--dark);
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { background: var(--dark); color: white; }
+  .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 9px 22px;
+    border: none;
+    border-radius: 6px;
+    background: var(--red);
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    padding-top: 68px;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff3f2;
+    border: 1px solid #ffd5d3;
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--red);
+    width: fit-content;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 1.8s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.6rem, 4vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--red);
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #666;
+    line-height: 1.65;
+    max-width: 420px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-large {
+    font-size: 1rem;
+    padding: 14px 30px;
+    border-radius: 8px;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 52px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -1px;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--warm-gray); font-weight: 400; }
+
+  .hero-right {
+    position: relative;
+    background: var(--dark);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a0a0a 0%, #2d0f0f 40%, #0f1a14 100%);
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-card-float {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 24px;
+    width: 300px;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .float-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--green);
+    background: rgba(26,138,90,0.15);
+    border-radius: 4px;
+    padding: 3px 8px;
+    width: fit-content;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .float-address {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 6px;
+  }
+  .float-location {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+  }
+  .float-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin-bottom: 16px;
+  }
+  .float-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .float-detail {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .float-detail span:first-child {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .float-detail span:last-child {
+    font-size: 0.88rem;
+    color: white;
+    font-weight: 500;
+  }
+  .float-price {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .price-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: white;
+  }
+  .price-val span { font-size: 0.78rem; font-weight: 400; color: rgba(255,255,255,0.5); }
+  .zero-dep-badge {
+    background: var(--green);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* SEARCH BAR */
+  .search-section {
+    padding: 60px 80px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--warm-gray);
+    margin-bottom: 20px;
+  }
+  .search-bar {
+    display: flex;
+    gap: 0;
+    background: var(--off-white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    max-width: 900px;
+  }
+  .search-field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 22px;
+    border-right: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .search-field:hover { background: white; }
+  .search-field:last-of-type { border-right: none; }
+  .search-icon { font-size: 1rem; }
+  .field-inner { display: flex; flex-direction: column; padding: 16px 0; }
+  .field-label { font-size: 0.7rem; font-weight: 600; color: var(--warm-gray); text-transform: uppercase; letter-spacing: 0.5px; }
+  .field-val { font-size: 0.92rem; color: var(--dark); font-weight: 500; }
+  .field-val.placeholder { color: #bbb; font-weight: 400; }
+  .search-btn {
+    background: var(--red);
+    border: none;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0 36px;
+    cursor: pointer;
+    letter-spacing: -0.3px;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { opacity: 0.88; }
+  .search-tags {
+    display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;
+  }
+  .stag {
+    font-size: 0.78rem;
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.2s;
+    color: #555;
+  }
+  .stag:hover { border-color: var(--red); color: var(--red); }
+
+  /* SECTIONS */
+  section { padding: 80px; }
+  .section-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 40px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .section-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--red);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .section-link:hover { opacity: 0.7; }
+
+  /* PROPERTY CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .prop-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .prop-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+  .card-img {
+    position: relative;
+    height: 210px;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    overflow: hidden;
+  }
+  .card-img-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .card-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--green);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card-badge.deposit { background: #1d4ed8; }
+  .card-fav {
+    position: absolute; top: 12px; right: 12px;
+    background: white;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .card-fav:hover { transform: scale(1.15); }
+  .card-body { padding: 18px 20px 20px; }
+  .card-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .card-price sub {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--warm-gray);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .card-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-loc {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .card-amenities {
+    display: flex; gap: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .amenity {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 0.78rem;
+    color: #555;
+  }
+
+  /* HOW IT WORKS */
+  .how-section { background: var(--dark); color: white; }
+  .how-section .section-title { color: white; }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 48px;
+    position: relative;
+  }
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 5%; right: 5%;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .step {
+    padding: 0 24px;
+    position: relative;
+  }
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: white;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: white;
+    margin-bottom: 10px;
+  }
+  .step-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* BENEFITS */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .benefits-left h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .benefits-left p {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    font-size: 1rem;
+  }
+  .benefit-items { display: flex; flex-direction: column; gap: 18px; }
+  .benefit-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .benefit-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: #fff3f2;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .benefit-text h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+  .benefit-text p {
+    font-size: 0.82rem;
+    color: var(--warm-gray);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .benefits-right {
+    position: relative;
+    height: 500px;
+    background: linear-gradient(135deg, #0f1a14, #0a0f0d);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .benefit-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 24px;
+    width: 100%;
+  }
+  .bv-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bv-icon { font-size: 1.5rem; }
+  .bv-label { font-size: 0.7rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.5px; }
+  .bv-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+  }
+  .bv-val.green { color: var(--green); }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--off-white); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .testi-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: transform 0.2s;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-stars { color: #f59e0b; font-size: 0.85rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+  }
+  .testi-name { font-weight: 600; font-size: 0.88rem; }
+  .testi-role { font-size: 0.75rem; color: var(--warm-gray); }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--red);
+    color: white;
+    text-align: center;
+    padding: 100px 80px;
+  }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .cta-section p { font-size: 1.05rem; opacity: 0.85; margin-bottom: 36px; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; }
+  .btn-white {
+    background: white;
+    color: var(--red);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-white:hover { opacity: 0.9; }
+  .btn-outline-white {
+    background: transparent;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 32px;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .btn-outline-white:hover { border-color: white; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: white;
+    padding: 60px 80px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .footer-brand-name span { color: var(--red); }
+  .footer-brand-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.65; margin-bottom: 20px; }
+  .footer-col h5 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col li a {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col li a:hover { color: white; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 28px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 360px; }
+    .hero-left { padding: 60px 32px; }
+    section { padding: 60px 32px; }
+    .search-section { padding: 40px 32px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .cta-section { padding: 70px 32px; }
+    footer { padding: 48px 32px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SPEED<span>HOME</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Sewa</a></li>
+    <li><a href="#">Pasang Iklan</a></li>
+    <li><a href="#">Tanpa Deposit</a></li>
+    <li><a href="#">Perlindungan</a></li>
+    <li><a href="#">Tentang</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#" class="btn-ghost">Masuk</a>
+    <a href="#" class="btn-primary">Pasang Iklan Gratis</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">🇮🇩 Platform Sewa Apartemen #1 Jakarta</div>
+    <h1>Sewa Apartemen.<br><em>Tanpa Deposit.</em><br>Terlindungi Penuh.</h1>
+    <p class="hero-sub">Temukan 5.000+ apartemen pilihan di seluruh Jakarta. Chat langsung dengan pemilik, jadwalkan viewing instan, dan sewa dengan tenang tanpa ribet.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary btn-large">Cari Apartemen</a>
+      <a href="#" class="btn-ghost btn-large">Pasang Iklan Gratis</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">5.000+</span>
+        <span class="stat-label">Listing Aktif</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">200K+</span>
+        <span class="stat-label">Unduhan Aplikasi</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4.85★</span>
+        <span class="stat-label">Rating Rata-Rata</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-overlay"></div>
+    <div class="hero-grid-bg"></div>
+    <div class="hero-card-float">
+      <div class="float-tag">✓ Tanpa Deposit</div>
+      <div class="float-address">Sudirman Suites Tower A</div>
+      <div class="float-location">📍 Sudirman, Jakarta Pusat</div>
+      <div class="float-divider"></div>
+      <div class="float-details">
+        <div class="float-detail">
+          <span>Bedrooms</span>
+          <span>3 Beds</span>
+        </div>
+        <div class="float-detail">
+          <span>Bathrooms</span>
+          <span>2 Baths</span>
+        </div>
+        <div class="float-detail">
+          <span>Size</span>
+          <span>1,200 sqft</span>
+        </div>
+      </div>
+      <div class="float-price">
+        <div class="price-val">Rp 8,5 Jt <span>/ bln</span></div>
+        <div class="zero-dep-badge">0 Deposit</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-label">Cari Apartemen</div>
+  <div class="search-bar">
+    <div class="search-field">
+      <span class="search-icon">📍</span>
+      <div class="field-inner">
+        <span class="field-label">Lokasi</span>
+        <span class="field-val">Jakarta</span>
+      </div>
+    </div>
+    <div class="search-field">
+      <span class="search-icon">🏢</span>
+      <div class="field-inner">
+        <span class="field-label">Tipe Apartemen</span>
+        <span class="field-val placeholder">Semua tipe</span>
+      </div>
+    </div>
+    <div class="search-field">
+      <span class="search-icon">💰</span>
+      <div class="field-inner">
+        <span class="field-label">Budget</span>
+        <span class="field-val placeholder">Semua harga</span>
+      </div>
+    </div>
+    <div class="search-field">
+      <span class="search-icon">🛏</span>
+      <div class="field-inner">
+        <span class="field-label">Kamar Tidur</span>
+        <span class="field-val placeholder">Semua</span>
+      </div>
+    </div>
+    <button class="search-btn">Cari →</button>
+  </div>
+  <div class="search-tags">
+    <span class="stag">🏙️ Sudirman</span>
+    <span class="stag">🌆 Kuningan</span>
+    <span class="stag">🏫 Kemang</span>
+    <span class="stag">🌿 Kelapa Gading</span>
+    <span class="stag">🏗️ Serpong</span>
+    <span class="stag">🌊 Pluit</span>
+    <span class="stag">💼 Thamrin</span>
+  </div>
+</div>
+
+<!-- FEATURED LISTINGS -->
+<section>
+  <div class="section-header">
+    <div>
+      <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--warm-gray);margin-bottom:8px;">Pilihan Unggulan</div>
+      <h2 class="section-title">Apartemen Terpopuler Minggu Ini</h2>
+    </div>
+    <a href="#" class="section-link">Lihat semua listing →</a>
+  </div>
+  <div class="cards-grid">
+    <div class="prop-card">
+      <div class="card-img" style="background: linear-gradient(135deg,#1e3a5f,#0f2340);">
+        <div class="card-img-inner">🏢</div>
+        <div class="card-badge">Tanpa Deposit</div>
+        <div class="card-fav">♡</div>
+      </div>
+      <div class="card-body">
+        <div class="card-price">Rp 9,5 Jt <sub>/ bulan</sub></div>
+        <div class="card-name">Apartemen Sudirman Park</div>
+        <div class="card-loc">📍 Sudirman, Jakarta Pusat</div>
+        <div class="card-amenities">
+          <div class="amenity">🛏 2 KT</div>
+          <div class="amenity">🚿 2 KM</div>
+          <div class="amenity">📐 65 m²</div>
+          <div class="amenity">🚗 Parkir</div>
+        </div>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="card-img" style="background: linear-gradient(135deg,#2d4a1e,#1a2e10);">
+        <div class="card-img-inner">🌿</div>
+        <div class="card-badge deposit">Dengan Deposit</div>
+        <div class="card-fav">♡</div>
+      </div>
+      <div class="card-body">
+        <div class="card-price">Rp 14 Jt <sub>/ bulan</sub></div>
+        <div class="card-name">The Kensington Kelapa Gading</div>
+        <div class="card-loc">📍 Kelapa Gading, Jakarta Utara</div>
+        <div class="card-amenities">
+          <div class="amenity">🛏 3 KT</div>
+          <div class="amenity">🚿 2 KM</div>
+          <div class="amenity">📐 105 m²</div>
+          <div class="amenity">🏊 Kolam</div>
+        </div>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="card-img" style="background: linear-gradient(135deg,#3d1a1a,#1a0a0a);">
+        <div class="card-img-inner">🏙️</div>
+        <div class="card-badge">Tanpa Deposit</div>
+        <div class="card-fav">♡</div>
+      </div>
+      <div class="card-body">
+        <div class="card-price">Rp 6,5 Jt <sub>/ bulan</sub></div>
+        <div class="card-name">Thamrin Residence Tower C</div>
+        <div class="card-loc">📍 Thamrin, Jakarta Pusat</div>
+        <div class="card-amenities">
+          <div class="amenity">🛏 1 KT</div>
+          <div class="amenity">🚿 1 KM</div>
+          <div class="amenity">📐 42 m²</div>
+          <div class="amenity">🏋️ Gym</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div style="max-width:500px;">
+    <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.35);margin-bottom:10px;">Mudah & Cepat</div>
+    <h2 class="section-title">Sewa Apartemen dalam 4 Langkah</h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Cari & Temukan</div>
+      <div class="step-desc">Jelajahi 5.000+ listing apartemen terverifikasi di Jakarta. Filter berdasarkan lokasi, harga, ukuran, dan fasilitas. Lihat tur virtual 360° dari hp kamu.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Chat & Jadwalkan</div>
+      <div class="step-desc">Hubungi pemilik langsung lewat aplikasi. Jadwalkan kunjungan sesuai waktu kamu — tanpa agen, tanpa biaya tambahan.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Verifikasi & Bayar</div>
+      <div class="step-desc">Bayar booking fee Rp 500rb, lakukan verifikasi identitas, lalu tanda tangan perjanjian sewa digital secara online.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Pindah dengan Aman</div>
+      <div class="step-desc">Masuk ke apartemen baru dengan perlindungan penuh Rp 10 Juta, asuransi, dan dukungan maintenance 24/7 via SPEEDFIX.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SPEEDHOME -->
+<section>
+  <div class="benefits-grid">
+    <div class="benefits-left">
+      <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--warm-gray);margin-bottom:10px;">Kenapa Pilih Kami</div>
+      <h2>Platform Sewa Apartemen Paling Aman di Jakarta</h2>
+      <p>Baik pemilik maupun penyewa, SPEEDHOME memberikan alat dan perlindungan untuk sewa dengan percaya diri — tanpa biaya tersembunyi, tanpa agen, tanpa repot.</p>
+      <div class="benefit-items">
+        <div class="benefit-item">
+          <div class="benefit-icon">🛡️</div>
+          <div class="benefit-text">
+            <h4>Perlindungan Penyewa Rp 10 Juta</h4>
+            <p>Program perlindungan penyewa pertama di Indonesia. Terlindungi dari sengketa deposit, kerusakan, dan lainnya.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">🏢</div>
+          <div class="benefit-text">
+            <h4>Opsi Tanpa Deposit</h4>
+            <p>Pindah hanya dengan bayar bulan pertama. Ratusan apartemen tanpa deposit tersedia sekarang di Jakarta.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">📝</div>
+          <div class="benefit-text">
+            <h4>Perjanjian Sewa Digital</h4>
+            <p>Tanda tangan kontrak sewa yang sah secara hukum dalam hitungan menit — paperless dan tersimpan aman di aplikasi.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">🔧</div>
+          <div class="benefit-text">
+            <h4>SPEEDFIX Maintenance</h4>
+            <p>Laporkan masalah 24/7 dan dapatkan teknisi berpengalaman yang siap datang. Tidak perlu nunggu pemilik.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="benefits-right">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 70% 30%, rgba(230,51,41,0.15), transparent 60%);"></div>
+      <div class="benefit-visual">
+        <div class="bv-card">
+          <div class="bv-icon">🏢</div>
+          <div class="bv-label">Listing Aktif</div>
+          <div class="bv-val">5.000+</div>
+        </div>
+        <div class="bv-card">
+          <div class="bv-icon">💬</div>
+          <div class="bv-label">Pertanyaan Terkirim</div>
+          <div class="bv-val">300K+</div>
+        </div>
+        <div class="bv-card">
+          <div class="bv-icon">🛡️</div>
+          <div class="bv-label">Perlindungan Maks</div>
+          <div class="bv-val green">Rp 42 Jt</div>
+        </div>
+        <div class="bv-card">
+          <div class="bv-icon">⭐</div>
+          <div class="bv-label">Rating Rata-Rata</div>
+          <div class="bv-val">4.85 / 5</div>
+        </div>
+        <div class="bv-card" style="grid-column: 1 / -1;">
+          <div class="bv-icon">✅</div>
+          <div class="bv-label">Apartemen Tanpa Deposit Tersedia</div>
+          <div class="bv-val">Temukan ratusan unit 0-deposit di seluruh Jakarta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-header">
+    <div>
+      <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--warm-gray);margin-bottom:8px;">Ulasan</div>
+      <h2 class="section-title">Kata Mereka yang Sudah Sewa</h2>
+    </div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Awalnya nggak percaya bisa sewa tanpa deposit, tapi beneran! Hemat Rp 25 juta di awal. Prosesnya lewat aplikasi, gampang banget. Dalam 2 minggu langsung pindah!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">DP</div>
+        <div>
+          <div class="testi-name">Dian Permata</div>
+          <div class="testi-role">Penyewa — Sudirman, Jakarta</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Sebagai pemilik apartemen, saya khawatir soal penyewa. Tapi verifikasi dari SPEEDHOME bikin tenang. Unit saya tersewa dalam 4 hari. Recommended banget!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#1d4ed8;">HS</div>
+        <div>
+          <div class="testi-name">Hendra Santoso</div>
+          <div class="testi-role">Pemilik — Kelapa Gading, Jakarta</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★☆</div>
+      <p class="testi-text">"Perjanjian sewa digitalnya keren banget. Nggak perlu print, scan, atau ketemu notaris. Semua selesai di aplikasi dalam 10 menit. Ini yang kita butuhkan!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--green);">RA</div>
+        <div>
+          <div class="testi-name">Rizky Aditya</div>
+          <div class="testi-role">Penyewa — Kemang, Jakarta Selatan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Siap Temukan Apartemen Impian Kamu?</h2>
+  <p>Bergabung bersama 200.000+ warga Jakarta yang sewa lebih cerdas dengan SPEEDHOME.</p>
+  <div class="cta-buttons">
+    <a href="#" class="btn-white">Cari Apartemen →</a>
+    <a href="#" class="btn-outline-white">Pasang Iklan Gratis</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">SPEED<span>HOME</span></div>
+      <p class="footer-brand-desc">Platform sewa apartemen terkemuka di Jakarta. Menghubungkan pemilik dan penyewa secara langsung — dengan opsi tanpa deposit, perjanjian digital, dan perlindungan asuransi penuh.</p>
+      <div style="display:flex;gap:10px;">
+        <a href="#" style="color:rgba(255,255,255,0.5);font-size:1.2rem;text-decoration:none;">📘</a>
+        <a href="#" style="color:rgba(255,255,255,0.5);font-size:1.2rem;text-decoration:none;">📸</a>
+        <a href="#" style="color:rgba(255,255,255,0.5);font-size:1.2rem;text-decoration:none;">🐦</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Penyewa</h5>
+      <ul>
+        <li><a href="#">Cari Apartemen</a></li>
+        <li><a href="#">Tanpa Deposit</a></li>
+        <li><a href="#">Perlindungan Penyewa</a></li>
+        <li><a href="#">Cara Sewa</a></li>
+        <li><a href="#">SPEEDFIX</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Pemilik</h5>
+      <ul>
+        <li><a href="#">Pasang Iklan Gratis</a></li>
+        <li><a href="#">Perlindungan Pemilik</a></li>
+        <li><a href="#">Verifikasi Penyewa</a></li>
+        <li><a href="#">Terima Pembayaran</a></li>
+        <li><a href="#">Kontrak Digital</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Perusahaan</h5>
+      <ul>
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Karir</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Hubungi Kami</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SPEEDHOME Indonesia. Hak Cipta Dilindungi.</span>
+    <span>Kebijakan Privasi · Syarat & Ketentuan · Sitemap</span>
+  </div>
+</footer>
+
+</body>
+</html>
